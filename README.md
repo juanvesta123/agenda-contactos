@@ -2,11 +2,11 @@
 
 Proyecto final de Programación Web. La agenda permite registrar usuarios, iniciar sesión, editar el perfil y administrar contactos con fotografía. La interfaz en Vue 3 usa Vue Router y Pinia. Consume por HTTP una API de PHP con PDO y MySQL o MariaDB.
 
-| Integrante | Participación |
-| --- | --- |
-| Nucamendi Diaz Juan Manuel | Interfaz Vue y publicación inicial registrada en GitHub. |
-| De los Santos Lopez Rubi Esmeralda | Participación pendiente de acreditar con commits propios. |
-| Edson S. Jiménez Silvestre | Participación pendiente de acreditar con commits propios. |
+## Integrantes
+
+- Nucamendi Diaz Juan Manuel
+- De los Santos Lopez Rubi Esmeralda
+- Edson S. Jiménez Silvestre
 
 | Componente | Ruta | Enlace |
 | --- | --- | --- |
