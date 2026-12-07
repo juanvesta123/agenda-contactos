@@ -7,6 +7,7 @@ import { usernamePattern } from '../forms'
 
 const auth = useAuthStore()
 const name = ref('')
+const password = ref('')
 const photo = ref(null)
 const loading = ref(true)
 const available = ref(false)
@@ -17,9 +18,9 @@ const photoRevision = ref(0)
 
 async function loadProfile() {
   const result = await apiRequest('auth/perfil.php', { protectedRoute: true })
-  if (!result.usuario) throw new Error('El API no devolvió el perfil.')
-  auth.updateUser(result.usuario)
-  name.value = result.usuario.nombre_de_usuario
+  if (!result.data) throw new Error('El API no devolvió el perfil.')
+  auth.updateUser(result.data)
+  name.value = result.data.nombre_de_usuario
 }
 
 onMounted(async () => {
@@ -38,20 +39,19 @@ async function save() {
   error.value = ''
   busy.value = true
   const username = name.value.trim()
-  let data = { nombre_de_usuario: username }
-  if (photo.value) {
-    data = new FormData()
-    data.append('nombre_de_usuario', username)
-    data.append('foto', photo.value)
-  }
+  const data = new FormData()
+  data.append('nombre_de_usuario', username)
+  if (password.value) data.append('password', password.value)
+  if (photo.value) data.append('foto', photo.value)
   try {
     const result = await apiRequest('auth/editar.php', { method: 'POST', data, protectedRoute: true })
-    if (result.usuario) {
-      auth.updateUser(result.usuario)
-      name.value = result.usuario.nombre_de_usuario
+    if (result.data) {
+      auth.updateUser(result.data)
+      name.value = result.data.nombre_de_usuario
     } else {
       await loadProfile()
     }
+    password.value = ''
     photo.value = null
     photoRevision.value++
     notice.value = result.message || 'Perfil actualizado.'
@@ -76,6 +76,10 @@ async function save() {
       <div class="field">
         <label for="usuario">Nombre de usuario</label>
         <input id="usuario" v-model="name" autocomplete="username" :pattern="usernamePattern" required maxlength="50">
+      </div>
+      <div class="field">
+        <label for="nueva-clave">Nueva contraseña (opcional)</label>
+        <input id="nueva-clave" v-model="password" type="password" minlength="6" maxlength="72" autocomplete="new-password">
       </div>
       <button class="primary" :disabled="busy">Guardar cambios</button>
     </form>

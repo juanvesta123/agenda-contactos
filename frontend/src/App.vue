@@ -18,7 +18,7 @@ async function logout() {
   busy.value = true
   error.value = ''
   try {
-    const result = await apiRequest('auth/logout.php', { method: 'POST', protectedRoute: true })
+    const result = await apiRequest('auth/logout.php', { method: 'POST', data: {}, protectedRoute: true })
     auth.endSession(result.message || 'Sesión cerrada.')
     await router.replace('/login')
   } catch (failure) {

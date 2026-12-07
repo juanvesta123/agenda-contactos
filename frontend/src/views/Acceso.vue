@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { apiRequest } from '../api'
 import { useAuthStore } from '../stores/auth'
+import CampoFoto from '../components/CampoFoto.vue'
 import { usernamePattern } from '../forms'
 
 const props = defineProps({ registro: Boolean })
@@ -10,6 +11,7 @@ const router = useRouter()
 const auth = useAuthStore()
 const username = ref('')
 const password = ref('')
+const photo = ref(null)
 const busy = ref(false)
 const error = ref('')
 const notice = ref(props.registro ? '' : auth.takeNotice())
@@ -24,10 +26,17 @@ async function submit() {
   }
   busy.value = true
   const endpoint = props.registro ? 'registrar' : 'login'
+  const credentials = { nombre_de_usuario: username.value.trim(), password: password.value }
+  let data = credentials
+  if (props.registro) {
+    data = new FormData()
+    for (const [key, value] of Object.entries(credentials)) data.append(key, value)
+    if (photo.value) data.append('foto', photo.value)
+  }
   try {
     const result = await apiRequest(`auth/${endpoint}.php`, {
       method: 'POST',
-      data: { nombre_de_usuario: username.value.trim(), password: password.value },
+      data,
     })
     if (props.registro) {
       auth.notice = result.message || 'Cuenta creada. Ya puedes iniciar sesión.'
@@ -67,6 +76,7 @@ async function submit() {
           :aria-describedby="registro ? 'contrasena-ayuda' : undefined">
         <small v-if="registro" id="contrasena-ayuda">Mínimo 6 caracteres.</small>
       </div>
+      <CampoFoto v-if="registro" label="Foto de perfil (opcional)" :name="username" @change="photo = $event" />
       <button class="primary" :disabled="busy">{{ registro ? 'Crear cuenta' : 'Entrar' }}</button>
     </form>
     <p v-if="registro" class="auth-link">¿Ya tienes cuenta? <RouterLink to="/login">Inicia sesión</RouterLink></p>

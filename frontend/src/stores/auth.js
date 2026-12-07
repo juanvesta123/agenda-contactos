@@ -10,7 +10,7 @@ export const useAuthStore = defineStore('auth', () => {
   function restore(apiUrl) {
     storageKey = `agenda:${apiUrl}`
     try {
-      const saved = JSON.parse(sessionStorage.getItem(storageKey))
+      const saved = JSON.parse(localStorage.getItem(storageKey))
       if (saved?.token && saved.usuario) {
         token.value = saved.token
         usuario.value = saved.usuario
@@ -23,9 +23,9 @@ export const useAuthStore = defineStore('auth', () => {
   function storeSession() {
     try {
       if (token.value) {
-        sessionStorage.setItem(storageKey, JSON.stringify({ token: token.value, usuario: usuario.value }))
+        localStorage.setItem(storageKey, JSON.stringify({ token: token.value, usuario: usuario.value }))
       } else {
-        sessionStorage.removeItem(storageKey)
+        localStorage.removeItem(storageKey)
       }
     } catch {
       // La sesión sigue disponible en Pinia.

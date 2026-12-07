@@ -1,8 +1,8 @@
 let apiUrl = ''
 
 export async function loadApiUrl() {
-  const response = await fetch(`${import.meta.env.BASE_URL}public/config.json`, { cache: 'no-store' })
-  if (!response.ok) throw new Error('No se pudo leer public/config.json.')
+  const response = await fetch(`./config.json`, { cache: 'no-store' })
+  if (!response.ok) throw new Error('No se pudo leer config.json.')
 
   const config = await response.json()
   const url = new URL(config.API_URL)

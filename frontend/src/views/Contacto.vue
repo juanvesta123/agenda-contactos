@@ -28,9 +28,9 @@ onMounted(async () => {
   if (!id) return
   try {
     const result = await apiRequest('contactos/detalle.php?id=' + encodeURIComponent(id), { protectedRoute: true })
-    if (!result.contacto) throw new Error('El API no devolvió los datos del contacto.')
-    for (const key of Object.keys(fields)) fields[key] = result.contacto[key] ?? ''
-    currentPhoto.value = result.contacto.foto || ''
+    if (!result.data) throw new Error('El API no devolvió los datos del contacto.')
+    for (const key of Object.keys(fields)) fields[key] = result.data[key] ?? ''
+    currentPhoto.value = result.data.foto || ''
     available.value = true
     if (deletingFromList) await showDelete(true)
   } catch (failure) {
@@ -53,12 +53,9 @@ async function save() {
 
   const values = Object.fromEntries(Object.entries(fields).map(([key, value]) => [key, value.trim()]))
   if (id) values.id = Number(id)
-  let data = values
-  if (photo.value) {
-    data = new FormData()
-    for (const [key, value] of Object.entries(values)) data.append(key, value)
-    data.append('foto', photo.value)
-  }
+  const data = new FormData()
+  for (const [key, value] of Object.entries(values)) data.append(key, value)
+  if (photo.value) data.append('foto', photo.value)
 
   busy.value = true
   try {

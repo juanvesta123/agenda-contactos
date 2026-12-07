@@ -12,9 +12,9 @@ const notice = ref(auth.takeNotice())
 
 onMounted(async () => {
   try {
-    const data = await apiRequest('contactos/index.php', { protectedRoute: true })
-    if (!Array.isArray(data.contactos)) throw new Error('El API no devolvió la lista de contactos.')
-    contactos.value = data.contactos
+    const data = await apiRequest('contactos/listar.php', { protectedRoute: true })
+    if (!Array.isArray(data.data)) throw new Error('El API no devolvió la lista de contactos.')
+    contactos.value = data.data
   } catch (failure) {
     error.value = failure.message
   } finally {

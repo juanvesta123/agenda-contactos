@@ -16,7 +16,7 @@ async function start() {
     app.mount('#app')
   } catch {
     document.querySelector('#app').textContent =
-      'No se pudo cargar la agenda. Comprueba la URL del API en public/config.json y recarga la página.'
+      'No se pudo cargar la agenda. Comprueba la URL del API en config.json y recarga la página.'
   }
 }
 
